@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  --color-dream-50: #faf5ff;
+  --color-dream-100: #f3e8ff;
+  --color-dream-200: #e9d5ff;
+  --color-dream-300: #d8b4fe;
+  --color-dream-400: #c084fc;
+  --color-dream-500: #a855f7;
+  --color-dream-600: #9333ea;
+  --color-dream-700: #7e22ce;
+  --color-dream-800: #6b21a8;
+  --color-dream-900: #581c87;
+
+  --color-mist-50: #f0f9ff;
+  --color-mist-100: #e0f2fe;
+  --color-mist-200: #bae6fd;
+  --color-mist-300: #7dd3fc;
+  --color-mist-400: #38bdf8;
+  --color-mist-500: #0ea5e9;
+
+  --color-night-900: #0c0618;
+  --color-night-800: #120a22;
+  --color-night-700: #1a1033;
+  --color-night-600: #241545;
+}
+
+:root {
+  --bg-primary: #f8f4ff;
+  --bg-secondary: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --text-primary: #1a1033;
+  --text-secondary: #4a3d6b;
+  --text-muted: #7c6f9a;
+  --accent: #9333ea;
+  --accent-soft: #e9d5ff;
+  --glow: rgba(168, 85, 247, 0.35);
+  --border: rgba(147, 51, 234, 0.15);
+  --creature-shadow: rgba(147, 51, 234, 0.25);
+}
+
+.dark {
+  --bg-primary: #0c0618;
+  --bg-secondary: #1a1033;
+  --bg-glass: rgba(26, 16, 51, 0.78);
+  --text-primary: #f3e8ff;
+  --text-secondary: #d8b4fe;
+  --text-muted: #a78bfa;
+  --accent: #c084fc;
+  --accent-soft: #3b1d6e;
+  --glow: rgba(192, 132, 252, 0.4);
+  --border: rgba(192, 132, 252, 0.2);
+  --creature-shadow: rgba(192, 132, 252, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+.dream-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--bg-primary) 0%,
+    color-mix(in srgb, var(--accent-soft) 40%, var(--bg-primary)) 50%,
+    var(--bg-primary) 100%
+  );
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent) 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(3deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.aurora-bg {
+  background: linear-gradient(
+    -45deg,
+    rgba(147, 51, 234, 0.15),
+    rgba(14, 165, 233, 0.12),
+    rgba(236, 72, 153, 0.1),
+    rgba(147, 51, 234, 0.15)
+  );
+  background-size: 400% 400%;
+  animation: aurora 12s ease infinite;
+}
+
+.gallery-wall {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(147, 51, 234, 0.1) 0%, transparent 60%),
+    linear-gradient(180deg, #f5f0ff 0%, #ede9fe 45%, #e9d5ff 100%);
+}
+
+.dark .gallery-wall {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(192, 132, 252, 0.12) 0%, transparent 60%),
+    linear-gradient(180deg, #1a1028 0%, #0f0818 40%, #080410 100%);
+}
+
+.gallery-floor {
+  background: linear-gradient(to top, rgba(147, 51, 234, 0.12) 0%, transparent 100%);
+}
+
+.dark .gallery-floor {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, transparent 100%);
+}
+
+.gallery-hint {
+  color: var(--text-muted);
+}
+
+.gallery-frame {
+  background: linear-gradient(145deg, #a855f7 0%, #7e22ce 50%, #6b21a8 100%);
+}
+
+.gallery-frame-inner {
+  background: linear-gradient(145deg, #581c87 0%, #3b0764 100%);
+}
+
+.frame-glow:hover {
+  box-shadow:
+    0 0 30px var(--glow),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
