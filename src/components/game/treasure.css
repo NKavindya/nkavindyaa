@@ -1,0 +1,52 @@
+.treasure-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.treasure-gem {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  animation: treasure-bob 2s ease-in-out infinite;
+}
+
+.treasure-gem-inner {
+  position: relative;
+  z-index: 1;
+  font-size: 22px;
+  filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.9));
+}
+
+.treasure-gem-glow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.5) 0%, transparent 70%);
+  animation: treasure-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes treasure-bob {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-6px);
+  }
+}
+
+@keyframes treasure-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}

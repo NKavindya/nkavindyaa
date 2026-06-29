@@ -1,5 +1,6 @@
 import { DreamBackground } from "./components/effects/DreamBackground";
 import { OctopusPet } from "./components/effects/OctopusPet";
+import { HuntControls } from "./components/game/HuntControls";
 import { Footer } from "./components/layout/Footer";
 import { Navbar } from "./components/layout/Navbar";
 import { About } from "./components/sections/About";
@@ -10,14 +11,15 @@ import { Gallery } from "./components/sections/Gallery";
 import { Hero } from "./components/sections/Hero";
 import { Projects } from "./components/sections/Projects";
 import { Skills } from "./components/sections/Skills";
-import { ThemeProvider } from "./context/ThemeContext";
+import { GameProvider } from "./context/GameContext";
 
 function App() {
   return (
-    <ThemeProvider>
+    <GameProvider>
       <div className="dream-gradient min-h-screen">
         <DreamBackground />
         <OctopusPet />
+        <HuntControls />
         <Navbar />
         <main>
           <Hero />
@@ -31,7 +33,7 @@ function App() {
         </main>
         <Footer />
       </div>
-    </ThemeProvider>
+    </GameProvider>
   );
 }
 

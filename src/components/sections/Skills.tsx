@@ -23,7 +23,7 @@ export function Skills() {
   }, {});
 
   return (
-    <SectionWrapper id="skills" title="Skills" subtitle="Power-ups">
+    <SectionWrapper id="skills" title="Skills" subtitle="Power-ups" treasureZone="skills">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {Object.entries(grouped).map(([category, items], ci) => (
           <motion.div

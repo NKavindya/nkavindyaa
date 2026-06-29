@@ -28,7 +28,7 @@ export function DreamBackground() {
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div className="aurora-bg absolute inset-0 opacity-60" />
       <div
-        className="absolute inset-0 opacity-30 dark:opacity-50"
+        className="absolute inset-0 opacity-40"
         style={{
           backgroundImage: `
             radial-gradient(circle at 20% 30%, rgba(147,51,234,0.2) 0%, transparent 40%),
@@ -40,7 +40,7 @@ export function DreamBackground() {
       {stars.map((star) => (
         <motion.div
           key={star.id}
-          className="absolute rounded-full bg-dream-400 dark:bg-mist-300"
+          className="absolute rounded-full bg-mist-300"
           style={{
             left: `${star.x}%`,
             top: `${star.y}%`,

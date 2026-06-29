@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Sparkles } from "lucide-react";
+import { useGame } from "../../context/GameContext";
 import { profile } from "../../data/portfolio";
 
 export function Hero() {
+  const { greetOrangy, startHunt, huntMode } = useGame();
+
   return (
     <section
       id="home"
@@ -24,6 +27,13 @@ export function Hero() {
           alt={profile.name}
           className="relative h-32 w-32 rounded-full border-4 border-dream-400/50 object-cover shadow-2xl md:h-40 md:w-40"
         />
+        <motion.div
+          className="absolute -right-2 -top-2"
+          animate={{ rotate: [0, 15, -15, 0], scale: [1, 1.2, 1] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        >
+          <Sparkles className="text-dream-400" size={28} />
+        </motion.div>
       </motion.div>
 
       <motion.p
@@ -58,29 +68,52 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.6 }}
-        className="mb-10 text-sm text-[var(--text-muted)]"
+        className="mb-6 text-sm text-[var(--text-muted)]"
       >
-        {profile.location} · Say hi to Orangy the octopus!
+        {profile.location}
+        {" · "}
+        <button
+          type="button"
+          onClick={greetOrangy}
+          className="orangy-hi-link"
+        >
+          Say hi to Orangy the octopus!
+        </button>
       </motion.p>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.7 }}
-        className="flex flex-wrap justify-center gap-3"
+        className="mb-4 flex flex-wrap justify-center gap-3"
       >
         <a
-          href="#projects"
+          href="#skills"
           className="rounded-2xl bg-dream-600 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-dream-500/30 transition hover:bg-dream-700 hover:shadow-dream-500/50"
         >
-          Explore Projects
+          See Skills
         </a>
         <a
-          href="#gallery"
+          href="#experience"
           className="glass-panel rounded-2xl px-6 py-3 text-sm font-medium transition hover:bg-dream-500/10"
         >
-          Enter the Gallery
+          See Experience
         </a>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.85 }}
+      >
+        <button
+          type="button"
+          onClick={startHunt}
+          className="treasure-hunt-link"
+          disabled={huntMode}
+        >
+          {huntMode ? "Treasure hunt in progress…" : "Go treasure hunting with Orangy"}
+        </button>
       </motion.div>
 
       <motion.a

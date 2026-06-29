@@ -1,14 +1,14 @@
 export const profile = {
   name: "Nipuni Kavindya",
   title:
-    "Software Engineer at Entgra.io | TypeScript, React, Java, Spring Boot | System Design & AI-Assisted Development",
+    "Software Engineer (Full Stack Developer) | TypeScript, React, Java, Spring Boot | System Design & AI-Assisted Development",
   location: "Western Province, Sri Lanka",
   email: "nipunikavindya@gmail.com",
   linkedin: "https://www.linkedin.com/in/nkavindya",
   github: "https://github.com/NKavindya",
   medium: "https://medium.com/@nkavindya",
   twitter: "https://twitter.com/NKavindyaa",
-  avatar: "/images/pic.jpg",
+  avatar: "/images/profile.jpeg",
   summary: [
     "I am a Software Engineer focused on designing and building enterprise applications that are scalable, maintainable, and aligned with real business needs. My experience spans frontend development with React and TypeScript, backend services with Java and Spring Boot, system integrations, authentication and authorization solutions, and architecture design.",
     "I enjoy working across the full development lifecycle, from requirement analysis and solution design to implementation, reviews, and production delivery. Recently, I've been incorporating AI-assisted workflows into development and review processes to improve productivity while ensuring that architectural decisions, system design, and engineering judgment remain driven by people.",
@@ -137,15 +137,6 @@ export const experience = [
       "Collaborated with a team to improve website features and user experience.",
     ],
   },
-  {
-    role: "Internship Trainee",
-    company: "Bank of Ceylon",
-    period: "March 2021 - December 2021",
-    location: "Sri Lanka",
-    highlights: [
-      "Gained experience in teamwork, working under pressure, and effective client communication.",
-    ],
-  },
 ];
 
 export const projects = [
@@ -172,7 +163,7 @@ export const projects = [
       "Contributed to developing and improving a PHP-based tourism website for exploring Sri Lanka.",
     image: "/images/lanka-trial.jpg",
     tags: ["PHP", "Web", "Tourism"],
-    links: [{ label: "Live Site", url: "https://lankatrail.com/#home", icon: "globe" as const }],
+    links: [],
   },
   {
     title: "Trekker",
@@ -263,28 +254,22 @@ export const articles = [
   },
 ];
 
-export const galleryImages = [
-  "bg.jpg", "14.jpg", "48.jpg", "42.jpg", "41.jpg", "35.jpg", "43.jpg", "31.jpg",
-  "38.jpg", "18.jpg", "13.jpg", "image08.jpg", "44.jpg", "image07.jpg", "45.jpg",
-  "image10.jpg", "image09.jpg", "11.jpg", "12.jpg", "image06.jpg", "51.jpg", "16.jpg",
-  "15.jpg", "17.jpg", "19.jpg", "image03.jpg", "20.jpg", "21.jpg", "25.jpg", "23.jpg",
-  "24.jpg", "22.jpg", "26.jpg", "28.jpg", "29.jpg", "30.jpg", "32.jpg", "33.jpg",
-  "34.jpg", "image05.jpg", "36.jpg", "49.jpg", "37.jpg", "46.jpg", "image01.jpg",
-  "47.jpg", "50.jpg",
-  "52.jpeg", "53.jpeg", "54.jpeg", "55.jpeg", "56.jpeg", "57.jpeg", "58.jpeg",
-  "59.jpeg", "60.jpeg", "61.jpeg", "62.jpeg", "63.jpeg", "64.jpeg",
+const galleryPriority = [
+  "bg.jpg", "14.jpg", "35.jpg", "44.jpg", "13.jpg", "60.jpeg", "62.jpeg",
 ];
 
-export const creatureMessages = [
-  "✨ You found a dream sprite!",
-  "🌙 Keep exploring the wonderworld!",
-  "💜 Code is poetry in motion~",
-  "🦋 Every click creates magic!",
-  "⭐ You're doing amazing!",
-  "🌸 Thanks for visiting my world!",
-  "🎮 Level up: Curiosity +1",
-  "🌈 Dreams become reality here~",
+const galleryRest = [
+  "48.jpg", "42.jpg", "41.jpg", "43.jpg", "31.jpg", "38.jpg", "18.jpg",
+  "image08.jpg", "image07.jpg", "45.jpg", "image10.jpg", "image09.jpg",
+  "11.jpg", "12.jpg", "image06.jpg", "51.jpg", "16.jpg", "15.jpg", "17.jpg",
+  "19.jpg", "image03.jpg", "20.jpg", "21.jpg", "25.jpg", "23.jpg", "24.jpg",
+  "22.jpg", "26.jpg", "28.jpg", "29.jpg", "30.jpg", "32.jpg", "33.jpg", "34.jpg",
+  "image05.jpg", "36.jpg", "49.jpg", "37.jpg", "46.jpg", "image01.jpg", "47.jpg",
+  "50.jpg", "52.jpeg", "53.jpeg", "54.jpeg", "55.jpeg", "56.jpeg", "57.jpeg",
+  "58.jpeg", "59.jpeg", "61.jpeg", "63.jpeg", "64.jpeg",
 ];
+
+export const galleryImages = [...galleryPriority, ...galleryRest];
 
 export const navItems = [
   { id: "home", label: "Home" },

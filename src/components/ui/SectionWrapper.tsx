@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import type { SectionId } from "../../context/GameContext";
+import { TreasureSection } from "../game/TreasureSection";
 
 interface SectionWrapperProps {
   id: string;
@@ -7,6 +9,7 @@ interface SectionWrapperProps {
   className?: string;
   title?: string;
   subtitle?: string;
+  treasureZone?: SectionId;
 }
 
 export function SectionWrapper({
@@ -15,10 +18,12 @@ export function SectionWrapper({
   className = "",
   title,
   subtitle,
+  treasureZone,
 }: SectionWrapperProps) {
   return (
-    <section id={id} className={`scroll-mt-28 px-4 py-20 md:px-8 ${className}`}>
-      <div className="mx-auto max-w-5xl">
+    <section id={id} className={`relative scroll-mt-28 px-4 py-20 md:px-8 ${className}`}>
+      {treasureZone && <TreasureSection sectionId={treasureZone} />}
+      <div className="relative mx-auto max-w-5xl">
         {(title || subtitle) && (
           <motion.div
             initial={{ opacity: 0, y: 30 }}

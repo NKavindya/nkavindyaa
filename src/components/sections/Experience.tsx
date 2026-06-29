@@ -5,7 +5,7 @@ import { SectionWrapper } from "../ui/SectionWrapper";
 
 export function Experience() {
   return (
-    <SectionWrapper id="experience" title="Experience" subtitle="The Journey">
+    <SectionWrapper id="experience" title="Experience" subtitle="The Journey" treasureZone="experience">
       <div className="relative space-y-0">
         <div className="absolute left-4 top-0 hidden h-full w-px bg-gradient-to-b from-dream-400 via-mist-400 to-transparent md:left-1/2 md:block md:-translate-x-px" />
 

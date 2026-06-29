@@ -11,7 +11,7 @@ const iconMap = {
 
 export function Projects() {
   return (
-    <SectionWrapper id="projects" title="Projects" subtitle="Creations">
+    <SectionWrapper id="projects" title="Projects" subtitle="Creations" treasureZone="projects">
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project, i) => (
           <motion.article
@@ -61,13 +61,14 @@ export function Projects() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-dream-500/10 px-2.5 py-0.5 text-xs text-dream-600 dark:text-dream-300"
+                      className="rounded-full bg-dream-500/10 px-2.5 py-0.5 text-xs text-dream-300"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
+                {project.links.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {project.links.map((link) => {
                     const Icon = iconMap[link.icon];
@@ -86,6 +87,7 @@ export function Projects() {
                     );
                   })}
                 </div>
+                )}
               </div>
             </div>
           </motion.article>
